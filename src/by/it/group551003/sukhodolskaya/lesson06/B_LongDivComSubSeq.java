@@ -50,7 +50,7 @@ public class B_LongDivComSubSeq {
             m[i] = scanner.nextInt();
         }
 
-        //d[i] хранит длину наибольшей кратной подпоследовательности
+        //d[i] хранит длину наибольшей
         //заканчивающейся на элементе m[i]
         int[] d = new int[n];
         int result = 0;
