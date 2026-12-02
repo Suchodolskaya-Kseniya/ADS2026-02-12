@@ -36,6 +36,7 @@ public class MyAvlMap implements Map<Integer, String> {
         return node == null ? 0 : height(node.left) - height(node.right);
     }
 
+    //поворот право
     private Node rotateRight(Node y) {
         Node x = y.left;
         Node t2 = x.right;
@@ -56,6 +57,7 @@ public class MyAvlMap implements Map<Integer, String> {
         return y;
     }
 
+    //метод баланса
     private Node balance(Node node) {
         if (node == null) {
             return null;
@@ -77,6 +79,7 @@ public class MyAvlMap implements Map<Integer, String> {
         return node;
     }
 
+    //узел с мин ключом и удаление
     private Node findMin(Node node) {
         while (node.left != null) {
             node = node.left;
