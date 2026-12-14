@@ -19,7 +19,7 @@ public class GraphB {
             return;
         }
 
-        Map<String, Set<String>> adj = new HashMap<>();
+        Map<String, Set<String>> adj = new HashMap<>(); //список смежности
         String[] edges = input.split(",");
         for (String edge : edges) {
             String[] parts = edge.split("->");
@@ -33,12 +33,12 @@ public class GraphB {
             }
         }
 
-        Map<String, Integer> state = new HashMap<>();
+        Map<String, Integer> state = new HashMap<>(); //состояния посещения
         for (String node : adj.keySet()) {
             state.put(node, 0);
         }
 
-        boolean hasCycle = false;
+        boolean hasCycle = false; //флаг наличия цикла
         for (String node : adj.keySet()) {
             if (state.get(node) == 0) {
                 if (dfs(node, adj, state)) {

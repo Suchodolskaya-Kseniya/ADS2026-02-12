@@ -16,11 +16,13 @@ public class PointsA {
             }
         }
 
+        //поиск корневого эл
         int find(int i) {
             if (parent[i] == i) return i;
             return parent[i] = find(parent[i]);
         }
 
+        //объединение мнва
         void union(int i, int j) {
             int rootI = find(i);
             int rootJ = find(j);
@@ -39,8 +41,8 @@ public class PointsA {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         if (!scanner.hasNextInt() && !scanner.hasNextDouble()) return;
-        double distance = scanner.nextDouble();
-        int n = scanner.nextInt();
+        double distance = scanner.nextDouble(); //радиус связи
+        int n = scanner.nextInt(); //колво точек
 
         int[][] points = new int[n][3];
         for (int i = 0; i < n; i++) {
@@ -52,6 +54,7 @@ public class PointsA {
         DSU dsu = new DSU(n);
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
+                //подсчет расстояния
                 double dist = Math.hypot(Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]), points[i][2] - points[j][2]);
                 if (dist < distance) {
                     dsu.union(i, j);
@@ -59,6 +62,7 @@ public class PointsA {
             }
         }
 
+        //добавляем в мнво если рядом
         List<Integer> clusterSizes = new ArrayList<>();
         for (int i = 0; i < n; i++) {
             if (dsu.parent[i] == i) {
@@ -66,6 +70,7 @@ public class PointsA {
             }
         }
 
+        //сортировка
         clusterSizes.sort((a, b) -> b - a);
 
         StringBuilder sb = new StringBuilder();
